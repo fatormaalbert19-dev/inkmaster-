@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ink Master Prints — Custom Sportswear, Print & Stitch, Sierra Leone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-navy:#0e1526;
+    --ink-navy-2:#141d34;
+    --paper:#efe6cf;
+    --paper-2:#f7f1e2;
+    --charcoal:#1b2030;
+    --cyan:#00aeef;
+    --magenta:#ec1e79;
+    --yellow:#ffd400;
+    --white:#fbf8f2;
+    --line: rgba(251,248,242,0.14);
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink-navy);
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  ::selection{background:var(--magenta); color:var(--white);}
+
+  :focus-visible{
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
+
+  /* ---------- halftone texture ---------- */
+  .halftone{
+    background-image: radial-gradient(circle, rgba(251,248,242,0.5) 1px, transparent 1.4px);
+    background-size: 9px 9px;
+  }
+
+  .halftone-dark{
+    background-image: radial-gradient(circle, rgba(14,21,38,0.55) 1px, transparent 1.4px);
+    background-size: 9px 9px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,21,38,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%;
+    background: conic-gradient(from 210deg, var(--cyan), var(--magenta), var(--yellow), var(--cyan));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-mark span{
+    width:24px; height:24px; border-radius:50%; background:var(--ink-navy);
+  }
+  .brand-name{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px;
+    letter-spacing:0.04em;
+    line-height:1;
+  }
+  .brand-name small{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9px;
+    letter-spacing:0.22em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    margin-top:3px;
+  }
+
+  nav.links{
+    display:flex; gap:34px; align-items:center;
+  }
+  nav.links a{
+    font-size:14px;
+    font-weight:500;
+    color:var(--paper-2);
+    opacity:0.82;
+    transition:opacity .2s ease, color .2s ease;
+    position:relative;
+  }
+  nav.links a:hover{ opacity:1; color:var(--yellow);}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:3px;
+    border:1.5px solid var(--white);
+    transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+    white-space:nowrap;
+  }
+  .btn-solid{
+    background:var(--yellow);
+    border-color:var(--yellow);
+    color:var(--ink-navy);
+  }
+  .btn-solid:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--magenta);
+  }
+  .btn-ghost{
+    color:var(--white);
+    background:transparent;
+  }
+  .btn-ghost:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--cyan);
+    background:var(--white);
+    color:var(--ink-navy);
+  }
+
+  .menu-toggle{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:86px 0 90px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(0,174,239,0.05) 0 2px, transparent 2px 42px),
+      repeating-linear-gradient(65deg, rgba(236,30,121,0.05) 0 2px, transparent 2px 46px);
+    pointer-events:none;
+  }
+
+  .tag-row{
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    margin-bottom:34px;
+    position:relative; z-index:2;
+  }
+  .care-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 14px 7px 10px;
+    border:1px dashed rgba(251,248,242,0.45);
+    border-radius:2px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--paper-2);
+  }
+  .care-tag .flag{ font-size:14px; }
+  .eyebrow-mono{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  .headline{
+    position:relative; z-index:2;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(48px, 10.6vw, 118px);
+    line-height:0.94;
+    letter-spacing:0.005em;
+    margin-bottom:36px;
+  }
+  .headline .line{
+    position:relative;
+    display:block;
+    width:max-content;
+  }
+  .headline .line .layer{
+    display:block;
+    transition: transform .9s cubic-bezier(.16,1,.3,1), opacity .6s ease;
+  }
+  .headline .line .layer.base{ position:relative; color:var(--white); z-index:3;}
+  .headline .line .layer.c{
+    position:absolute; left:0; top:0; color:var(--cyan);
+    mix-blend-mode:screen; opacity:.85; z-index:1;
+    transform: translate(7px, 5px);
+  }
+  .headline .line .layer.m{
+    position:absolute; left:0; top:0; color:var(--magenta);
+    mix-blend-mode:screen; opacity:.85; z-index:2;
+    transform: translate(-7px, -4px);
+  }
+  .headline.in-register .line .layer.c,
+  .headline.in-register .line .layer.m{
+    transform: translate(0,0);
+  }
+
+  .hero-sub{
+    position:relative; z-index:2;
+    max-width:520px;
+    font-size:17px;
+    color:var(--paper-2);
+    opacity:0.86;
+    margin-bottom:38px;
+  }
+
+  .hero-ctas{
+    position:relative; z-index:2;
+    display:flex; flex-wrap:wrap; gap:16px;
+    margin-bottom:56px;
+  }
+
+  .stat-strip{
+    position:relative; z-index:2;
+    display:flex; flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid var(--line);
+    padding-top:26px;
+  }
+  .stat{
+    padding-right:40px; margin-right:40px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:34px;
+    color:var(--yellow);
+    line-height:1;
+  }
+  .stat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--paper-2);
+    opacity:0.7;
+    margin-top:6px;
+  }
+
+  /* ---------- section shells ---------- */
+  section{ position:relative; }
+  .section-pad{ padding:96px 0; }
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:24px; flex-wrap:wrap;
+    margin-bottom:52px;
+  }
+  .section-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1;
+    max-width:640px;
+  }
+  .section-kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-note{
+    max-width:280px;
+    font-size:14.5px;
+    color:var(--paper-2);
+    opacity:0.75;
+  }
+
+  .divider-halftone{
+    height:34px;
+    background-image: radial-gradient(circle, var(--paper) 1.6px, transparent 1.8px);
+    background-size: 11px 11px;
+    background-color: var(--ink-navy);
+    mask-image: linear-gradient(to bottom, transparent, black 40%, black 60%, transparent);
+  }
+
+  /* ---------- process ---------- */
+  .process{
+    background:var(--paper);
+    color:var(--charcoal);
+  }
+  .process .section-kicker{ color:var(--magenta); }
+  .process .section-note{ color:var(--charcoal); opacity:.65; }
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(27,32,48,0.16);
+    border:1px solid rgba(27,32,48,0.16);
+  }
+  .step{
+    background:var(--paper);
+    padding:32px 26px 30px;
+    min-height:230px;
+    display:flex; flex-direction:column;
+  }
+  .step .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--magenta);
+    margin-bottom:22px;
+  }
+  .step h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:30px;
+    letter-spacing:0.02em;
+    margin-bottom:10px;
+  }
+  .step p{
+    font-size:14px;
+    opacity:0.72;
+    max-width:220px;
+  }
+
+  /* ---------- services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .svc-card{
+    background:var(--ink-navy-2);
+    padding:34px 28px;
+    min-height:190px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .2s ease;
+  }
+  .svc-card:hover{ background:#1a2440; }
+  .svc-dot{
+    width:14px; height:14px; border-radius:50%;
+    margin-bottom:24px;
+  }
+  .svc-card h3{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:23px;
+    letter-spacing:0.015em;
+    margin-bottom:10px;
+  }
+  .svc-card p{
+    font-size:13.6px;
+    color:var(--paper-2);
+    opacity:0.72;
+  }
+
+  /* ---------- work / gallery ---------- */
+  .work{ background:var(--paper); color:var(--charcoal); }
+  .work .section-kicker{ color:var(--cyan); }
+  .work .section-note{ color:var(--charcoal); opacity:.65; }
+
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .swatch{
+    border:1px solid rgba(27,32,48,0.18);
+    background:var(--paper-2);
+    overflow:hidden;
+  }
+  .swatch-art{
+    height:200px;
+    position:relative;
+  }
+  .swatch-label{
+    padding:16px 18px 18px;
+    display:flex; align-items:center; justify-content:space-between;
+    border-top:1px solid rgba(27,32,48,0.14);
+  }
+  .swatch-label h4{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:19px;
+    letter-spacing:0.02em;
+  }
+  .swatch-label span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    opacity:0.55;
+  }
+
+  .art-jersey{
+    background: repeating-linear-gradient(115deg, var(--cyan) 0 10px, var(--paper-2) 10px 20px);
+  }
+  .art-corp{
+    background: linear-gradient(135deg, var(--ink-navy) 0%, var(--ink-navy) 55%, var(--yellow) 55%, var(--yellow) 58%, var(--ink-navy) 58%);
+  }
+  .art-frame{
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 14px var(--yellow), inset 0 0 0 17px var(--charcoal);
+  }
+  .art-tee{
+    background: radial-gradient(circle at 30% 30%, var(--magenta) 0 3px, transparent 3.5px) 0 0/16px 16px, var(--paper-2);
+  }
+  .art-embroidery{
+    background: repeating-linear-gradient(0deg, var(--charcoal) 0 2px, transparent 2px 9px), repeating-linear-gradient(90deg, var(--charcoal) 0 2px, transparent 2px 9px), var(--paper-2);
+    background-blend-mode:multiply;
+    opacity:0.9;
+  }
+  .art-awards{
+    background: linear-gradient(180deg, var(--yellow) 0%, var(--yellow) 40%, var(--paper-2) 40%);
+  }
+  .art-signage{
+    background: repeating-linear-gradient(45deg, var(--charcoal) 0 3px, var(--paper-2) 3px 26px);
+  }
+
+  /* ---------- order ticket ---------- */
+  .order-section{ background:var(--paper); color:var(--charcoal); }
+  .order-section .section-kicker{ color:var(--magenta); }
+  .order-section .section-note{ color:var(--charcoal); opacity:.65; }
+
+  .ticket{
+    background:var(--paper-2);
+    border:1.5px solid rgba(27,32,48,0.22);
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 1px 260px;
+  }
+  .ticket::before, .ticket::after{
+    content:'';
+    position:absolute;
+    width:22px; height:22px;
+    background:var(--ink-navy);
+    border-radius:50%;
+    top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{ left: calc(100% - 260px - 11px); }
+  .ticket::after{ left: calc(100% - 260px - 11px); display:none; }
+
+  .ticket-form{
+    padding:44px 44px 40px;
+  }
+  .ticket-stub{
+    padding:44px 34px 40px;
+    background:var(--ink-navy);
+    color:var(--white);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .ticket-divider{
+    background-image: repeating-linear-gradient(180deg, rgba(27,32,48,0.25) 0 8px, transparent 8px 16px);
+    width:1px;
+  }
+
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--charcoal);
+    opacity:0.6;
+    margin-bottom:8px;
+  }
+  .field input,
+  .field select,
+  .field textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1.5px solid rgba(27,32,48,0.3);
+    padding:10px 2px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:15.5px;
+    color:var(--charcoal);
+    transition:border-color .2s ease;
+  }
+  .field textarea{ resize:vertical; min-height:84px; border:1.5px solid rgba(27,32,48,0.3); padding:12px; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--magenta);
+  }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+
+  .ticket-submit{
+    margin-top:10px;
+    width:100%;
+    justify-content:center;
+    background:var(--charcoal);
+    border-color:var(--charcoal);
+    color:var(--white);
+    cursor:pointer;
+    font-size:13px;
+  }
+  .ticket-submit:hover{
+    background:var(--magenta);
+    border-color:var(--magenta);
+    box-shadow:4px 4px 0 var(--yellow);
+  }
+
+  .stub-top .mono{ color:var(--yellow); font-size:10.5px; display:block; margin-bottom:10px; }
+  .stub-top h4{ font-family:'Bebas Neue', sans-serif; font-size:26px; letter-spacing:.02em; margin-bottom:14px; }
+  .stub-top p{ font-size:13.5px; opacity:0.75; margin-bottom:8px; }
+  .stub-bottom{ font-size:12px; opacity:0.55; font-family:'IBM Plex Mono', monospace; }
+
+  .form-note{
+    font-size:12.5px;
+    color:var(--charcoal);
+    opacity:0.55;
+    margin-top:14px;
+  }
+
+  @media (max-width: 780px){
+    .ticket{ grid-template-columns:1fr; }
+    .ticket-divider{ display:none; }
+    .ticket-stub{ order:-1; }
+    .field-row{ grid-template-columns:1fr; gap:0; }
+  }
+
+  /* ---------- why us ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+  }
+  .why-item .mark{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:44px;
+    color:var(--yellow);
+    line-height:1;
+    margin-bottom:16px;
+  }
+  .why-item h3{
+    font-size:18px; font-weight:600; margin-bottom:10px;
+  }
+  .why-item p{
+    font-size:14px; color:var(--paper-2); opacity:0.75; max-width:280px;
+  }
+
+  /* ---------- contact / cta ---------- */
+  .cta{
+    background: var(--charcoal);
+    position:relative;
+    overflow:hidden;
+  }
+  .cta::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(251,248,242,0.06) 1px, transparent 1.4px);
+    background-size:10px 10px;
+  }
+  .cta-inner{
+    position:relative; z-index:2;
+    display:flex; align-items:flex-end; justify-content:space-between;
+    flex-wrap:wrap; gap:40px;
+  }
+  .cta h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(36px,6vw,64px);
+    line-height:1.02;
+    max-width:600px;
+  }
+  .cta h2 em{ font-style:normal; color:var(--yellow); }
+  .contact-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:56px;
+  }
+  .contact-card{
+    background:var(--charcoal);
+    padding:26px 24px;
+  }
+  .contact-card .mono{ font-size:10.5px; color:var(--yellow); margin-bottom:10px; display:block;}
+  .contact-card p, .contact-card a.value{
+    font-size:15.5px;
+    font-weight:500;
+  }
+  .contact-card a.value:hover{ color:var(--cyan); }
+
+  footer{
+    padding:30px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .foot-row{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+  }
+  .foot-row .mono{ font-size:11px; opacity:0.55; }
+  .foot-links{ display:flex; gap:22px; }
+  .foot-links a{ font-size:13px; opacity:0.7; }
+  .foot-links a:hover{ opacity:1; color:var(--yellow); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 880px){
+    nav.links{ display:none; }
+    .menu-toggle{
+      display:flex; align-items:center; justify-content:center;
+      width:38px; height:38px; border:1px solid var(--line); border-radius:3px;
+      background:transparent; color:var(--white); cursor:pointer;
+    }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .services-grid{ grid-template-columns:1fr 1fr; }
+    .swatch-grid{ grid-template-columns:1fr 1fr; }
+    .why-grid{ grid-template-columns:1fr; gap:32px; }
+    .contact-cards{ grid-template-columns:1fr; }
+    .stat{ margin-right:24px; padding-right:24px; margin-bottom:14px;}
+  }
+  @media (max-width: 560px){
+    .steps{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:1fr; }
+    .swatch-grid{ grid-template-columns:1fr; }
+    .hero{ padding:56px 0 60px; }
+    .section-pad{ padding:64px 0; }
+    .cta-inner{ align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .headline .line .layer{ transition:none; }
+    .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-name">INK MASTER PRINTS<small>Freetown · Sierra Leone</small></span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#order">Order</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-solid" href="https://wa.me/23279234859" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="tag-row">
+        <span class="eyebrow-mono">Screen Print · Embroidery · Heat Press · Tailoring</span>
+        <span class="care-tag"><span class="flag">🇸🇱</span> Made in Sierra Leone</span>
+      </div>
+
+      <h1 class="headline" id="mainHeadline">
+        <span class="line"><span class="layer c">You Dream It</span><span class="layer m">You Dream It</span><span class="layer base">You Dream It</span></span>
+        <span class="line"><span class="layer c">We'll Print It</span><span class="layer m">We'll Print It</span><span class="layer base">We'll Print It</span></span>
+        <span class="line"><span class="layer c">We'll Stitch It</span><span class="layer m">We'll Stitch It</span><span class="layer base">We'll Stitch It</span></span>
+        <span class="line"><span class="layer c">You Wear It</span><span class="layer m">You Wear It</span><span class="layer base">You Wear It</span></span>
+      </h1>
+
+      <p class="hero-sub">Custom sportswear built kit by kit, and birth announcement frames made to keep — plus anything else you can dream up and print. Designed, printed and sewn under one roof, right here in Freetown.</p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#order">Start Your Order →</a>
+        <a class="btn btn-ghost" href="#work">See Our Work</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">700+</div><div class="label">Designs Loved on TikTok</div></div>
+        <div class="stat"><div class="num">220+</div><div class="label">Customers Following Our Work</div></div>
+        <div class="stat"><div class="num">3.3K+</div><div class="label">Views On Our Top Print Run</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Designed, Printed & Sewn In‑House</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider-halftone"></div>
+
+  <!-- PROCESS -->
+  <section class="process section-pad" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">The Press Run</span>
+          <h2 class="section-title">How your idea becomes something you wear</h2>
+        </div>
+        <p class="section-note">Every order — one tee or a full team kit — moves through the same four stages before it leaves the shop.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="num mono">01 — Dream</div>
+          <h3>You bring the idea</h3>
+          <p>A logo, a kit number, a slogan for the office polo — send it over on WhatsApp or TikTok and we sketch it into a real design.</p>
+        </div>
+        <div class="step">
+          <div class="num mono">02 — Print</div>
+          <h3>We set the ink</h3>
+          <p>Screen printing, heat transfer or large-format print — colours matched, placement measured, proof approved by you first.</p>
+        </div>
+        <div class="step">
+          <div class="num mono">03 — Stitch</div>
+          <h3>We cut & sew</h3>
+          <p>Embroidery, hemming, panel work and tailoring — built to hold up through match days, workdays and everything after.</p>
+        </div>
+        <div class="step">
+          <div class="num mono">04 — Wear</div>
+          <h3>Quality check & handover</h3>
+          <p>Every piece is checked for print, stitch and fit before it's folded, packed and handed to you — ready to wear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section-pad" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">What We Put Ink On</span>
+          <h2 class="section-title">Custom work, made for how you'll actually use it</h2>
+        </div>
+        <p class="section-note">Single pieces or bulk team orders — no job is too small to get done right.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--cyan)"></div>
+            <h3>Custom Sportswear & Jerseys</h3>
+          </div>
+          <p>Team kits, training gear, names, numbers and sponsor prints — built for clubs, schools and 5‑a‑side squads.</p>
+        </div>
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--magenta)"></div>
+            <h3>Screen Print & Heat Transfer</h3>
+          </div>
+          <p>Tees, hoodies and polos, single pieces or bulk runs, colour‑matched and pressed to last through the wash.</p>
+        </div>
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--yellow)"></div>
+            <h3>Embroidery & Tailoring</h3>
+          </div>
+          <p>Stitched logos, patches, name tags and made‑to‑fit alterations for uniforms and formalwear.</p>
+        </div>
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--cyan)"></div>
+            <h3>Birth Announcement Frames</h3>
+          </div>
+          <p>Custom-printed frames to celebrate a new arrival — names, dates and details laid out and framed to keep forever.</p>
+        </div>
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--magenta)"></div>
+            <h3>Awards & Signage</h3>
+          </div>
+          <p>Plaques, trophies, billboards and banners for events, offices and ceremonies.</p>
+        </div>
+        <div class="svc-card">
+          <div>
+            <div class="svc-dot" style="background:var(--yellow)"></div>
+            <h3>Wristbands & Event Merch</h3>
+          </div>
+          <p>Security wristbands, lanyards and one‑off event merchandise, printed and ready before doors open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / GALLERY -->
+  <section class="work section-pad" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Off The Press</span>
+          <h2 class="section-title">A shop floor that runs on jerseys, ink & thread</h2>
+        </div>
+        <p class="section-note">A look at the kind of work that comes off our press and out of our sewing room every week.</p>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-art art-jersey"></div>
+          <div class="swatch-label"><h4>Club & School Kits</h4><span class="mono">Sportswear</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-art art-frame"></div>
+          <div class="swatch-label"><h4>Birth Announcement Frames</h4><span class="mono">Frames</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-art art-tee"></div>
+          <div class="swatch-label"><h4>Custom Tees & Hoodies</h4><span class="mono">Print</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-art art-embroidery"></div>
+          <div class="swatch-label"><h4>Embroidered Patches</h4><span class="mono">Stitch</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-art art-awards"></div>
+          <div class="swatch-label"><h4>Awards & Plaques</h4><span class="mono">Recognition</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-art art-signage"></div>
+          <div class="swatch-label"><h4>Billboards & Banners</h4><span class="mono">Signage</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="order-section section-pad" id="order">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Place An Order</span>
+          <h2 class="section-title">Tell us what you need — Michael gets it on WhatsApp</h2>
+        </div>
+        <p class="section-note">Fill in the order ticket and we'll open WhatsApp with everything filled in, ready to send straight to the shop.</p>
+      </div>
+
+      <form class="ticket" id="orderForm">
+        <div class="ticket-form">
+          <div class="field">
+            <label for="ofName">Full name</label>
+            <input type="text" id="ofName" name="name" placeholder="e.g. Aminata Kamara" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ofPhone">Your WhatsApp / phone number</label>
+              <input type="tel" id="ofPhone" name="phone" placeholder="e.g. 076 123 456" required>
+            </div>
+            <div class="field">
+              <label for="ofType">What are you ordering?</label>
+              <select id="ofType" name="type" required>
+                <option value="" disabled selected>Select an option</option>
+                <option>Custom Sportswear / Jersey Kit</option>
+                <option>Birth Announcement Frame</option>
+                <option>Screen Print / Heat Transfer Job</option>
+                <option>Embroidery / Tailoring</option>
+                <option>Awards / Signage / Banner</option>
+                <option>Wristbands / Event Merch</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ofQty">Quantity</label>
+              <input type="number" id="ofQty" name="qty" min="1" placeholder="e.g. 15" required>
+            </div>
+            <div class="field">
+              <label for="ofDate">Needed by (optional)</label>
+              <input type="text" id="ofDate" name="date" placeholder="e.g. 30 August">
+            </div>
+          </div>
+          <div class="field">
+            <label for="ofDetails">Describe the order</label>
+            <textarea id="ofDetails" name="details" placeholder="Colours, sizes, names & numbers, baby's name and date for a frame, reference images you'll send after, etc." required></textarea>
+          </div>
+          <button type="submit" class="btn ticket-submit">Send Order To WhatsApp →</button>
+          <p class="form-note">This opens WhatsApp with your order pre-filled — you just hit send.</p>
+        </div>
+        <div class="ticket-divider"></div>
+        <div class="ticket-stub">
+          <div class="stub-top">
+            <span class="mono">Order Ticket</span>
+            <h4>Ink Master Prints</h4>
+            <p>Owner: Michael Johnson</p>
+            <p>WhatsApp: +232 79 234859</p>
+            <p>Freetown, Sierra Leone</p>
+          </div>
+          <div class="stub-bottom">No. ______ · Keep this stub</div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section-pad">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Why Ink Master Prints</span>
+          <h2 class="section-title">One shop, from first sketch to finished stitch</h2>
+        </div>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="mark">01</div>
+          <h3>No middlemen</h3>
+          <p>Design, print and sew all happen on our own floor, so nothing gets lost — or delayed — between steps.</p>
+        </div>
+        <div class="why-item">
+          <div class="mark">02</div>
+          <h3>Bulk & rush orders</h3>
+          <p>Kitting out a whole team or need something before the weekend? We plan production around your deadline.</p>
+        </div>
+        <div class="why-item">
+          <div class="mark">03</div>
+          <h3>Sierra Leone made</h3>
+          <p>Every piece is designed, printed and stitched locally — proudly built in Freetown, for Freetown and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="cta section-pad" id="contact">
+    <div class="wrap cta-inner">
+      <h2>Got something in mind?<br><em>Let's put ink on it.</em></h2>
+      <a class="btn btn-solid" href="https://wa.me/23279234859" target="_blank" rel="noopener">Message Us On WhatsApp →</a>
+    </div>
+    <div class="wrap">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <span class="mono">WhatsApp / Call</span>
+          <a class="value" href="https://wa.me/23279234859" target="_blank" rel="noopener">+232 79 234859</a>
+          <p style="opacity:.5; font-size:12px; margin-top:6px;">Owner: Michael Johnson</p>
+        </div>
+        <div class="contact-card">
+          <span class="mono">TikTok</span>
+          <a class="value" href="https://www.tiktok.com/@ink_master_prints" target="_blank" rel="noopener">@ink_master_prints</a>
+        </div>
+        <div class="contact-card">
+          <span class="mono">Location</span>
+          <p class="value">Freetown, Sierra Leone</p>
+          <p style="opacity:.5; font-size:12px; margin-top:6px;">Add your exact shop address</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span class="mono">© 2026 Ink Master Prints — You Dream It, We'll Print It</span>
+    <div class="foot-links">
+      <a href="https://www.tiktok.com/@ink_master_prints" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://wa.me/23279234859" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CMYK misregistration -> settles into register on load
+  window.addEventListener('load', () => {
+    const h = document.getElementById('mainHeadline');
+    requestAnimationFrame(() => {
+      setTimeout(() => h.classList.add('in-register'), 150);
+    });
+  });
+
+  // Gentle re-offset on hover for the signature effect
+  const headline = document.getElementById('mainHeadline');
+  headline.addEventListener('mouseenter', () => headline.classList.remove('in-register'));
+  headline.addEventListener('mouseleave', () => headline.classList.add('in-register'));
+
+  // Order form -> pre-filled WhatsApp message to Michael
+  const WHATSAPP_NUMBER = '23279234859';
+  const orderForm = document.getElementById('orderForm');
+  orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(orderForm);
+    const name = data.get('name').trim();
+    const phone = data.get('phone').trim();
+    const type = data.get('type');
+    const qty = data.get('qty');
+    const date = data.get('date').trim();
+    const details = data.get('details').trim();
+
+    let message = `New order from the Ink Master Prints website\n\n`;
+    message += `Name: ${name}\n`;
+    message += `Phone: ${phone}\n`;
+    message += `Order type: ${type}\n`;
+    message += `Quantity: ${qty}\n`;
+    if (date) message += `Needed by: ${date}\n`;
+    message += `Details: ${details}\n`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+</body>
+</html>
